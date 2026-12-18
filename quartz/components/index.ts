@@ -23,6 +23,9 @@ import Breadcrumbs from "./Breadcrumbs"
 import Comments from "./Comments"
 import Flex from "./Flex"
 import ConditionalRender from "./ConditionalRender"
+import PortfolioHome from "./PortfolioHome"
+import SiteHeader from "./SiteHeader"
+import SectionPage from "./SectionPage"
 
 export {
   ArticleTitle,
@@ -50,4 +53,7 @@ export {
   Comments,
   Flex,
   ConditionalRender,
+  PortfolioHome,
+  SiteHeader,
+  SectionPage,
 }

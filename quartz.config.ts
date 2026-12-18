@@ -23,32 +23,34 @@ const config: QuartzConfig = {
       fontOrigin: "googleFonts",
       cdnCaching: true,
       typography: {
-        header: "Schibsted Grotesk",
-        body: "Source Sans Pro",
+        header: { name: "Cormorant Garamond", weights: [500, 600], includeItalic: true },
+        body: { name: "DM Sans", weights: [300, 400, 500, 600, 700], includeItalic: false },
         code: "IBM Plex Mono",
       },
       colors: {
+        // palette from the Figma "Personal Digital Garden Website" design
         lightMode: {
-          light: "#faf8f8",
-          lightgray: "#e5e5e5",
-          gray: "#b8b8b8",
-          darkgray: "#4e4e4e",
-          dark: "#2b2b2b",
-          secondary: "#284b63",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
+          light: "#f9f7f1", // paper
+          lightgray: "#d8d7d0", // rule
+          gray: "#8a909b",
+          darkgray: "#4c586c", // muted
+          dark: "#172746", // ink
+          secondary: "#284778", // moss (links / accent)
+          tertiary: "#0a0a42", // navy
+          highlight: "rgba(40, 71, 120, 0.08)",
           textHighlight: "#fff23688",
         },
+        // mirrors the light palette: the design has no dark mode
         darkMode: {
-          light: "#161618",
-          lightgray: "#393639",
-          gray: "#646464",
-          darkgray: "#d4d4d4",
-          dark: "#ebebec",
-          secondary: "#7b97aa",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#b3aa0288",
+          light: "#f9f7f1",
+          lightgray: "#d8d7d0",
+          gray: "#8a909b",
+          darkgray: "#4c586c",
+          dark: "#172746",
+          secondary: "#284778",
+          tertiary: "#0a0a42",
+          highlight: "rgba(40, 71, 120, 0.08)",
+          textHighlight: "#fff23688",
         },
       },
     },

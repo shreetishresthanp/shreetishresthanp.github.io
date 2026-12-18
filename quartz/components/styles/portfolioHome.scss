@@ -1,0 +1,284 @@
+// Homepage hero + preview sections, translated from the Figma Make Tailwind classes.
+// Breakpoints follow Tailwind: sm 640px, md 768px, lg 1024px.
+$navy: #0a0a42;
+$sm: "(min-width: 640px)";
+$md: "(min-width: 768px)";
+$lg: "(min-width: 1024px)";
+
+.portfolio-home {
+  min-height: 100svh;
+  padding: 0.5rem;
+  background: #fff;
+  color: $navy;
+  font-family: var(--bodyFont);
+  box-sizing: border-box;
+  @media #{$md} {
+    padding: 0.55vw 1.05vw 1.25vw;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--bodyFont);
+    color: inherit;
+    margin: 0;
+  }
+  p {
+    margin: 0;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    margin: 0;
+  }
+  a,
+  a.internal,
+  a.external {
+    color: inherit;
+    font-weight: inherit;
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    line-height: inherit;
+  }
+  a.external .external-icon {
+    display: none;
+  }
+  // Quartz's base styles give these a grey colour; the design inherits from the section.
+  p,
+  li,
+  ul,
+  ol,
+  span,
+  strong,
+  em,
+  a:hover {
+    color: inherit;
+  }
+}
+
+.pf-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 1rem);
+  border: 1px solid rgba($navy, 0.15);
+  background: #fff;
+  @media #{$md} {
+    min-height: calc(100svh - 1.8vw);
+  }
+}
+
+// ---------- hero ----------
+.pf-hero {
+  background: $navy;
+  color: #fff;
+  padding: 2rem 1.5rem;
+  @media #{$sm} {
+    padding-inline: 2.5rem;
+  }
+  @media #{$md} {
+    min-height: 70svh;
+    padding: 3.05vw 4.8vw 1.45vw 3.2vw;
+  }
+}
+
+.pf-hero-header,
+.pf-hero-body {
+  display: grid;
+  @media #{$md} {
+    grid-template-columns: 41vw minmax(0, 1fr);
+    gap: 0;
+  }
+}
+.pf-hero-header {
+  gap: 1rem;
+  @media #{$md} {
+    align-items: baseline;
+  }
+}
+
+.portfolio-home .pf-title {
+  font-size: clamp(2.05rem, 7.5vw, 4rem);
+  line-height: 1.08;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  @media #{$md} {
+    font-size: 4.55vw;
+  }
+}
+
+.pf-cover-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 0.75rem;
+
+  a {
+    display: flex;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    padding-block: 0.25rem;
+    font-size: 1rem;
+    font-weight: 300 !important;
+    text-underline-offset: 0.23em;
+    &:hover,
+    &[aria-current="page"] {
+      text-decoration: underline;
+      color: inherit;
+    }
+    @media #{$sm} {
+      font-size: 1.25rem;
+    }
+    @media #{$md} {
+      font-size: 2.65vw;
+    }
+  }
+}
+
+.pf-hero-body {
+  margin-top: 1.75rem;
+  gap: 1.5rem;
+  @media #{$md} {
+    margin-top: 4.15vw;
+    align-items: center;
+    gap: 0;
+  }
+}
+
+.pf-hero-left {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 38rem;
+  @media #{$md} {
+    margin-left: 3.65vw;
+    width: 32.7vw;
+    max-width: none;
+  }
+}
+
+.pf-portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 7 / 4;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: #e8edf5;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: cover;
+    object-position: center 38%;
+  }
+  span {
+    font-size: 2.25rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: $navy;
+  }
+}
+
+.pf-profile {
+  margin-top: 1.25rem;
+  text-align: center;
+  @media #{$md} {
+    margin-top: 2.1vw;
+  }
+  p {
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.625;
+    font-weight: 300;
+    @media #{$md} {
+      font-size: max(14px, 1.62vw);
+    }
+  }
+}
+
+.pf-socials {
+  margin-top: 0.375rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  @media #{$md} {
+    margin-top: 0.5vw;
+    gap: 0.75rem;
+  }
+  a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    &:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: inherit;
+    }
+  }
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    @media #{$md} {
+      width: clamp(1.25rem, 1.55vw, 2rem);
+      height: clamp(1.25rem, 1.55vw, 2rem);
+    }
+  }
+}
+
+.pf-bio {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 58ch;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.625;
+  @media #{$md} {
+    margin-inline: 0;
+  }
+  .portfolio-home & > * + * {
+    margin-top: 0.75rem;
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  // Heading anchors from the markdown body are not useful here.
+  a[role="anchor"] {
+    display: none;
+  }
+}
+
+// ---------- preview sections ----------
+.pf-sections {
+  margin-inline: auto;
+  display: grid;
+  width: 100%;
+  max-width: 76rem;
+  gap: 2.5rem;
+  padding: 2.25rem 1.5rem;
+  color: $navy;
+  @media #{$sm} {
+    padding: 3rem 2.5rem;
+  }
+  @media #{$lg} {
+    gap: 3rem;
+    padding-inline: 3.5rem;
+  }
+}

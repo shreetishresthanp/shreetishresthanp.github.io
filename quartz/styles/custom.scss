@@ -1,3 +1,303 @@
 @use "./base.scss";
 
-// put your custom CSS here!
+// Site design ported from the Figma "Personal Digital Garden Website" file.
+// Colours and fonts are set in quartz.config.ts; this file handles layout and type.
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// ---------- single centered column, no sidebars ----------
+html body .page {
+  max-width: none;
+  margin: 0;
+
+  & > #quartz-body {
+    display: block;
+    padding: 0;
+
+    & > .sidebar {
+      display: none !important;
+    }
+
+    & .center,
+    & > footer {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      max-width: 1280px;
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+      @media (min-width: 640px) {
+        padding-inline: 2.5rem;
+      }
+      @media (min-width: 1024px) {
+        padding-inline: 3rem;
+      }
+    }
+
+    & .page-header {
+      margin: 0;
+    }
+
+    & .page-header > header {
+      margin: 0;
+    }
+
+    // note column: 800px, as in the design
+    & .page-header > .popover-hint,
+    & .center > article,
+    & .center > .popover-hint,
+    & .center > .page-footer {
+      max-width: 800px;
+      margin-inline: auto;
+    }
+
+    & .page-header > .popover-hint {
+      padding-top: 2rem;
+      @media (min-width: 640px) {
+        padding-top: 3rem;
+      }
+    }
+
+    & .center > hr {
+      display: none;
+    }
+
+    & .center > .page-footer {
+      margin-top: 2.5rem;
+    }
+  }
+}
+
+// ---------- homepage: full-bleed hero, no note chrome ----------
+html body[data-slug="index"] .page > #quartz-body {
+  & .center {
+    max-width: none;
+    padding: 0;
+  }
+  & .page-header > .popover-hint {
+    max-width: none;
+    padding: 0;
+  }
+  // the bio is rendered inside the hero, so hide the plain copy of index.md
+  & .center > article,
+  & > footer {
+    display: none;
+  }
+}
+
+body[data-slug="index"] {
+  background: #fff;
+}
+
+// ---------- Research / Publications / News: rendered by SectionPage instead ----------
+html
+  body:is([data-slug="Research"], [data-slug="Publications"], [data-slug="News"])
+  .page
+  > #quartz-body
+  .center
+  > article {
+  display: none;
+}
+
+.pf-section-page {
+  margin-top: 1.75rem;
+}
+
+// ---------- inner pages ----------
+.breadcrumb-container {
+  margin: 0 0 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  & .breadcrumb-element a {
+    color: var(--secondary);
+    background: none;
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+.page .article-title {
+  margin: 0;
+  font-family: var(--headerFont);
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+  @media (min-width: 640px) {
+    font-size: 3.75rem;
+  }
+}
+
+.page .content-meta {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--darkgray);
+}
+
+.page article,
+.page .page-listing {
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--darkgray);
+
+  & > h1 {
+    font-size: 2.5rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--headerFont);
+    font-weight: 500;
+    color: var(--dark);
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  a,
+  a.internal {
+    color: var(--secondary);
+    font-weight: 600;
+    background: none;
+    padding: 0;
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      color: var(--secondary);
+    }
+  }
+
+  blockquote {
+    font-family: var(--headerFont);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--secondary);
+  }
+}
+
+// tag pills
+.page .tags .internal.tag-link {
+  background: var(--highlight);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+// ---------- folder / tag listings: Figma "note rows" ----------
+.page ul.section-ul {
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--lightgray);
+
+  & > li.section-li {
+    margin: 0;
+    border-bottom: 1px solid var(--lightgray);
+
+    & > .section {
+      padding: 0.75rem 0.25rem;
+      min-height: 68px;
+      align-items: center;
+      &:hover {
+        background: var(--highlight);
+      }
+    }
+
+    & .meta {
+      color: var(--darkgray);
+      font-size: 0.875rem;
+    }
+
+    & h3 {
+      margin: 0;
+      font-family: var(--headerFont);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    & h3 a {
+      color: var(--dark);
+      background: none;
+      &:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 4px;
+      }
+    }
+  }
+}
+
+// ---------- backlinks under each note ----------
+.page .page-footer .backlinks {
+  border-top: 1px solid var(--lightgray);
+  padding-top: 1.5rem;
+
+  & > h3 {
+    font-family: var(--headerFont);
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin: 0 0 0.5rem;
+  }
+
+  & ul.overflow {
+    max-height: none;
+    padding: 0;
+  }
+
+  & li a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    background: none;
+    color: var(--secondary);
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+// ---------- search dialog ----------
+.search > .search-container > .search-space {
+  border-radius: 2px;
+  border: 1px solid var(--lightgray);
+  font-family: var(--bodyFont);
+}
+
+// heading "copy link" anchors wrap onto their own line on narrow screens
+@media (max-width: 640px) {
+  .page article a[role="anchor"] {
+    display: none;
+  }
+}

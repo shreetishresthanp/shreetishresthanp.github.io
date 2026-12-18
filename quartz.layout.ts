@@ -1,14 +1,20 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
+import { QuartzComponentProps } from "./quartz/components/types"
+
+// Layout follows the Figma "Personal Digital Garden Website" design:
+// a full-bleed hero homepage, and a single centered column with a top header elsewhere.
+const isHome = (page: QuartzComponentProps) => page.fileData.slug === "index"
+const notHome = (component: Parameters<typeof Component.ConditionalRender>[0]["component"]) =>
+  Component.ConditionalRender({ component, condition: (page) => !isHome(page) })
 
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
-  header: [],
-  afterBody: [],
+  header: [notHome(Component.SiteHeader())],
+  afterBody: [notHome(Component.Backlinks())],
   footer: Component.Footer({
-    links: {
-    },
+    links: {},
   }),
 }
 
@@ -16,51 +22,22 @@ export const sharedPageComponents: SharedLayout = {
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
     Component.ConditionalRender({
-      component: Component.Breadcrumbs(),
-      condition: (page) => page.fileData.slug !== "index",
+      component: Component.PortfolioHome(),
+      condition: isHome,
     }),
-    Component.ArticleTitle(),
-    Component.ContentMeta(),
-    Component.TagList(),
+    notHome(Component.Breadcrumbs()),
+    notHome(Component.ArticleTitle()),
+    notHome(Component.ContentMeta()),
+    notHome(Component.TagList()),
+    Component.SectionPage(),
   ],
-  left: [
-    Component.PageTitle(),
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.Darkmode() },
-        { Component: Component.ReaderMode() },
-      ],
-    }),
-    Component.Explorer(),
-  ],
-  right: [
-    Component.Graph(),
-    Component.DesktopOnly(Component.TableOfContents()),
-    Component.Backlinks(),
-  ],
+  left: [],
+  right: [],
 }
 
 // components for pages that display lists of pages  (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
   beforeBody: [Component.Breadcrumbs(), Component.ArticleTitle(), Component.ContentMeta()],
-  left: [
-    Component.PageTitle(),
-    Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.Darkmode() },
-      ],
-    }),
-    Component.Explorer(),
-  ],
+  left: [],
   right: [],
 }
