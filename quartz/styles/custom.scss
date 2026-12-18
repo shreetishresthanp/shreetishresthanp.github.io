@@ -8,10 +8,6 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
-body {
-  overflow-x: hidden;
-}
-
 :where(a, button, input, select, textarea, summary):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
@@ -28,7 +24,11 @@ body {
   }
 }
 
-// ---------- single centered column, no sidebars ----------
+// ---------- layout: the homepage's centred measure, no sidebars ----------
+$gutter: clamp(1.5rem, 5vw, 4.5rem);
+$measure: 68rem; // same content width as the homepage
+$navy: #0a0a42;
+
 html body .page {
   max-width: none;
   margin: 0;
@@ -46,39 +46,44 @@ html body .page {
       box-sizing: border-box;
       width: 100%;
       min-width: 0;
-      max-width: 1280px;
+      max-width: calc(#{$measure} + 2 * #{$gutter});
       margin-inline: auto;
-      padding-inline: 1.25rem;
-      @media (min-width: 640px) {
-        padding-inline: 2.5rem;
-      }
-      @media (min-width: 1024px) {
-        padding-inline: 3rem;
-      }
+      padding-inline: $gutter;
     }
 
+    // let the header's sticky range be the whole page column, not just .page-header
     & .page-header {
-      margin: 0;
+      display: contents;
     }
 
+    // the navy bar from the homepage, pinned while scrolling
     & .page-header > header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       margin: 0;
+      background: $navy;
+      // full-bleed background behind the centred header
+      box-shadow: 0 0 0 100vmax $navy;
+      clip-path: inset(0 -100vmax);
     }
 
-    // note column: 800px, as in the design
-    & .page-header > .popover-hint,
+    // page heading block: breadcrumbs, title, date, with a rule underneath
+    & .page-header > .popover-hint {
+      padding-top: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    // reading column: left-aligned under the title, comfortable line length
     & .center > article,
     & .center > .popover-hint,
     & .center > .page-footer {
-      max-width: 800px;
-      margin-inline: auto;
+      max-width: 720px;
+      margin-inline: 0;
     }
 
-    & .page-header > .popover-hint {
-      padding-top: 2rem;
-      @media (min-width: 640px) {
-        padding-top: 3rem;
-      }
+    & .center > article,
+    & .center > .popover-hint {
+      margin-top: 2rem;
     }
 
     & .center > hr {
@@ -86,7 +91,7 @@ html body .page {
     }
 
     & .center > .page-footer {
-      margin-top: 2.5rem;
+      margin-top: 3rem;
     }
   }
 }
@@ -100,6 +105,7 @@ html body[data-slug="index"] .page > #quartz-body {
   & .page-header > .popover-hint {
     max-width: none;
     padding: 0;
+    border: none;
   }
   // the bio is rendered inside the hero, so hide the plain copy of index.md
   & .center > article,
@@ -110,6 +116,14 @@ html body[data-slug="index"] .page > #quartz-body {
 
 body[data-slug="index"] {
   background: #fff;
+}
+
+// ---------- Writing / Research folder pages: SectionPage renders them instead ----------
+html body:is([data-slug="Writing/index"], [data-slug="Research/index"]) .page {
+  .page-listing,
+  .center > .popover-hint > article {
+    display: none;
+  }
 }
 
 // ---------- Research / Publications / News: rendered by SectionPage instead ----------
@@ -123,18 +137,24 @@ html
 }
 
 .pf-section-page {
-  margin-top: 1.75rem;
+  margin-top: 2rem;
 }
 
-// ---------- inner pages ----------
+// ---------- inner pages: homepage typography ----------
 .breadcrumb-container {
-  margin: 0 0 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
+  margin: 0 0 1.5rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  & .breadcrumb-element p {
+    color: var(--gray);
+  }
   & .breadcrumb-element a {
-    color: var(--secondary);
+    color: var(--darkgray);
     background: none;
     &:hover {
+      color: var(--dark);
       text-decoration: underline;
       text-underline-offset: 4px;
     }
@@ -143,81 +163,116 @@ html
 
 .page .article-title {
   margin: 0;
-  font-family: var(--headerFont);
-  font-size: 3rem;
-  font-weight: 500;
+  font-family: var(--bodyFont);
+  font-size: clamp(2rem, 3.4vw, 2.875rem);
+  font-weight: 300;
   line-height: 1.1;
-  letter-spacing: -0.06em;
-  @media (min-width: 640px) {
-    font-size: 3.75rem;
-  }
+  letter-spacing: -0.025em;
+  color: var(--dark);
 }
 
+// the date line closes the heading block with a rule, as on the homepage section headers
 .page .content-meta {
-  margin-top: 1rem;
-  font-size: 0.875rem;
-  color: var(--darkgray);
+  display: block;
+  margin: 0.875rem 0 0;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--lightgray);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gray);
 }
 
 .page article,
 .page .page-listing {
-  font-size: 1.125rem;
-  line-height: 1.8;
+  font-size: 0.9375rem;
+  line-height: 1.75;
   color: var(--darkgray);
 
+  p,
+  li {
+    color: var(--darkgray);
+  }
+
   & > h1 {
-    font-size: 2.5rem;
+    font-size: 2rem;
+    font-weight: 300;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--headerFont);
-    font-weight: 500;
+    font-family: var(--bodyFont);
     color: var(--dark);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
 
+  // section headings echo the homepage's small uppercase labels
   h2 {
-    font-size: 2rem;
+    margin-top: 2.5rem;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--lightgray);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
   h3 {
-    font-size: 1.5rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  h4 {
+    font-size: 0.9375rem;
+    font-weight: 600;
   }
 
   a,
   a.internal {
-    color: var(--secondary);
-    font-weight: 600;
+    color: var(--dark);
+    font-weight: 500;
     background: none;
     padding: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--lightgray);
+    text-underline-offset: 4px;
     &:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      color: var(--secondary);
+      color: var(--dark);
+      text-decoration-color: currentColor;
     }
   }
 
   blockquote {
-    font-family: var(--headerFont);
-    font-style: italic;
-    font-size: 1.25rem;
-    color: var(--secondary);
+    border-left: 2px solid var(--dark);
+    font-size: 1rem;
+    color: var(--dark);
   }
 }
 
 // tag pills
 .page .tags .internal.tag-link {
-  background: var(--highlight);
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  background: none;
+  border: 1px solid var(--lightgray);
+  border-radius: 2px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--darkgray);
 }
 
-// ---------- folder / tag listings: Figma "note rows" ----------
+// ---------- folder / tag listings: rows like the homepage News list ----------
+.page .page-listing > p {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
 .page ul.section-ul {
-  margin-top: 1.75rem;
+  margin-top: 1rem;
   border-top: 1px solid var(--lightgray);
 
   & > li.section-li {
@@ -225,34 +280,32 @@ html
     border-bottom: 1px solid var(--lightgray);
 
     & > .section {
-      padding: 0.75rem 0.25rem;
-      min-height: 68px;
-      align-items: center;
-      &:hover {
-        background: var(--highlight);
-      }
+      padding: 1rem 0;
+      align-items: baseline;
     }
 
     & .meta {
-      color: var(--darkgray);
+      color: var(--dark);
       font-size: 0.875rem;
+      font-weight: 600;
     }
 
     & h3 {
       margin: 0;
-      font-family: var(--headerFont);
-      font-size: 1.25rem;
-      font-weight: 500;
-      line-height: 1.25;
+      font-family: var(--bodyFont);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.4;
     }
 
     & h3 a {
       color: var(--dark);
       background: none;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 4px;
       &:hover {
-        text-decoration: underline;
-        text-decoration-thickness: 1px;
-        text-underline-offset: 4px;
+        text-decoration-color: currentColor;
       }
     }
   }
@@ -260,14 +313,16 @@ html
 
 // ---------- backlinks under each note ----------
 .page .page-footer .backlinks {
-  border-top: 1px solid var(--lightgray);
-  padding-top: 1.5rem;
-
   & > h3 {
-    font-family: var(--headerFont);
-    font-size: 1.5rem;
-    font-weight: 500;
     margin: 0 0 0.5rem;
+    padding-bottom: 0.625rem;
+    border-bottom: 1px solid var(--lightgray);
+    font-family: var(--bodyFont);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dark);
   }
 
   & ul.overflow {
@@ -280,7 +335,9 @@ html
     min-height: 2.75rem;
     align-items: center;
     background: none;
-    color: var(--secondary);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--dark);
     &:hover {
       text-decoration: underline;
       text-underline-offset: 4px;
@@ -299,5 +356,45 @@ html
 @media (max-width: 640px) {
   .page article a[role="anchor"] {
     display: none;
+  }
+}
+
+// ---------- Writing pieces and project write-ups: full-width, justified body text ----------
+// The text runs the full column, out to where the header and title rule end.
+html
+  body:is([data-slug^="Writing/"], [data-slug^="Research/"]):not([data-slug$="/index"])
+  .page
+  > #quartz-body
+  .center {
+  & > article,
+  & > .popover-hint,
+  & > .page-footer {
+    max-width: none;
+  }
+}
+// Justified with hyphenation so word gaps stay even; phones keep left-aligned to avoid large gaps.
+@media (min-width: 640px) {
+  html
+    body:is([data-slug^="Writing/"], [data-slug^="Research/"]):not([data-slug$="/index"])
+    article {
+    p,
+    li,
+    blockquote {
+      text-align: justify;
+      hyphens: auto;
+    }
+  }
+}
+
+// ---------- scrolling: no visible scrollbar; in-page jumps glide (base.scss sets smooth) ----------
+html {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

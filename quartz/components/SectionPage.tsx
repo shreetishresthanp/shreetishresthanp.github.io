@@ -2,7 +2,15 @@
 // dated list). The text comes from the matching vault note; its plain rendering is hidden
 // by custom.scss (see `sectionPageSlugs`).
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { NewsList, Papers, ResearchCards, SectionProps } from "./portfolio/sections"
+import { FullSlug } from "../util/path"
+import {
+  NewsList,
+  Papers,
+  ResearchCards,
+  SectionProps,
+  WritingIndex,
+  writingFilterScript,
+} from "./portfolio/sections"
 import style from "./styles/portfolioSections.scss"
 import { ComponentChildren } from "preact"
 
@@ -10,18 +18,27 @@ export const sectionPages: Record<string, (props: SectionProps) => ComponentChil
   Research: ResearchCards,
   Publications: Papers,
   News: NewsList,
+  "Writing/index": WritingIndex,
 }
 
-const SectionPage: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
-  const Content = sectionPages[fileData.slug ?? ""]
-  if (!Content || !fileData.htmlAst) return null
-  return (
-    <div class="pf-scope pf-section-page">
-      <Content page={fileData} />
-    </div>
-  )
-}
+export default ((opts?: { listPage?: boolean }) => {
+  const SectionPage: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {
+    const slug = fileData.slug ?? ""
+    const Content = sectionPages[slug]
+    if (!Content || !fileData.htmlAst) return null
+    // A note beside a folder of the same name (Research.md + Research/) is also used as that
+    // folder's page, served at Research/index: its links must be rebased onto that URL.
+    const currentSlug = (
+      opts?.listPage && !slug.endsWith("index") ? `${slug}/index` : slug
+    ) as FullSlug
+    return (
+      <div class="pf-scope pf-section-page">
+        <Content page={fileData} allFiles={allFiles} currentSlug={currentSlug} />
+      </div>
+    )
+  }
 
-SectionPage.css = style
-
-export default (() => SectionPage) satisfies QuartzComponentConstructor
+  SectionPage.css = style
+  SectionPage.afterDOMLoaded = writingFilterScript
+  return SectionPage
+}) satisfies QuartzComponentConstructor

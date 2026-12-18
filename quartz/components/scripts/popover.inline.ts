@@ -121,7 +121,10 @@ function clearActivePopover() {
 }
 
 document.addEventListener("nav", () => {
-  const links = [...document.querySelectorAll("a.internal")] as HTMLAnchorElement[]
+  // skip file links (e.g. videos) that open in a new tab; previewing them would download the file
+  const links = [
+    ...document.querySelectorAll("a.internal:not([data-router-ignore])"),
+  ] as HTMLAnchorElement[]
   for (const link of links) {
     link.addEventListener("mouseenter", mouseEnterHandler)
     link.addEventListener("mouseleave", clearActivePopover)

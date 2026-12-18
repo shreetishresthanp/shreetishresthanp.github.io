@@ -1,47 +1,45 @@
-// Header for every page except the homepage, from the Figma design:
-// book mark + name, chapter navigation, search icon (Quartz search, so ⌘K still works).
+// Header for every page except the homepage: the same navy bar as the homepage
+// (name, uppercase navigation from `homeNav`).
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { FullSlug, resolveRelative } from "../util/path"
-import { concatenateResources } from "../util/resources"
-import SearchConstructor from "./Search"
-import { Icon, pageNav } from "./portfolio/shared"
+import { condenseOnScrollScript, fileLinkProps, homeNav, navHref } from "./portfolio/shared"
 import style from "./styles/siteHeader.scss"
 
 export default (() => {
-  const Search = SearchConstructor()
-
   const SiteHeader: QuartzComponent = (props: QuartzComponentProps) => {
     const { fileData, cfg } = props
     const slug = fileData.slug! as FullSlug
     const section = (target: string) => target.replace(/\/index$/, "/")
     const isCurrent = (target: string) =>
       slug === target || (target.endsWith("/index") && slug.startsWith(section(target)))
+    // section links (News, Research, …) point at the homepage, but stay underlined on their
+    // own pages: the Research page, every page under Writing/, …
+    const inSection = (hash: string) => slug.split("/")[0].toLowerCase() === hash
 
     return (
       <div class="site-header">
         <a href={resolveRelative(slug, "index" as FullSlug)} class="site-brand">
-          <span class="site-brand-mark">
-            <Icon name="book" size={22} />
-          </span>
-          <span>{cfg.pageTitle}</span>
+          {cfg.pageTitle}
         </a>
         <nav aria-label="Main navigation" class="site-nav">
-          {pageNav.map(({ slug: target, title }) => (
-            <a
-              href={resolveRelative(slug, target as FullSlug)}
-              aria-current={isCurrent(target) ? "page" : undefined}
-            >
-              {title}
-            </a>
-          ))}
+          {homeNav.map((item) => {
+            const { slug: target, title, file, hash } = item
+            return (
+              <a
+                href={navHref(resolveRelative(slug, target as FullSlug), item)}
+                aria-current={(hash ? inSection(hash) : isCurrent(target)) ? "page" : undefined}
+                {...(file ? fileLinkProps : {})}
+              >
+                {title}
+              </a>
+            )
+          })}
         </nav>
-        <Search {...props} />
       </div>
     )
   }
 
-  SiteHeader.css = concatenateResources(Search.css, style)
-  SiteHeader.beforeDOMLoaded = Search.beforeDOMLoaded
-  SiteHeader.afterDOMLoaded = Search.afterDOMLoaded
+  SiteHeader.css = style
+  SiteHeader.afterDOMLoaded = condenseOnScrollScript
   return SiteHeader
 }) satisfies QuartzComponentConstructor
