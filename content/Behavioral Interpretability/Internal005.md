@@ -1,0 +1,2 @@
+- iphone activity shows sedentary (when Garmin shows unplugged which is valid because it tracks differently)
+- **Validating the pipeline against ground truth.** You know where you were and what you were doing. Compare that against what your location and activity channels output, using a quick diary reconstruction. That gives you a paragraph in the paper ("on a self-annotated validation set, cluster assignment matched annotated places in X% of bins") that reviewers would otherwise ask about.

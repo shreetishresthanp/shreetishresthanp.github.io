@@ -13,5 +13,5 @@ tags:
 - [x] Invitation Letter: https://docs.google.com/forms/d/e/1FAIpQLScxvsMfevWe0nTIavasFh0-ilvDttEIfdBeYSJJMw44zrvkUg/viewform
 - [ ] Prof Xiong: full registration form for DAIMON?
 	- [ ] https://docs.google.com/forms/d/e/1FAIpQLScXK7YJ7hhpEYgMm9Jl_vtkTEi-yuVMNbzu-9_vuR5MHGpL-g/viewform
-- [ ] Check with OGS for mid-semester travel
+- [x] Check with OGS for mid-semester travel
 - [ ] 

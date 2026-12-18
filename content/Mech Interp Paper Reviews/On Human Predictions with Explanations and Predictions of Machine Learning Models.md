@@ -2,8 +2,8 @@
 title: On Human Predictions with Explanations and Predictions of Machine Learning Models
 draft: false
 tags:
-  - mech_interp
   - papers
+  - mech-interp
 ---
 #### Summary
 This paper investigates how explanations and predictions from machine learning models can influence human decision making. Using a deception detection task for identifying deceptive hotel reviews, the authors design a spectrum of six conditions ranging from full human agency with no machine assistance (control) to predicted labels with explicit accuracy and explanations and measure human accuracy and trust across 80 participants. Below are some of their core findings:

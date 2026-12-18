@@ -2,7 +2,7 @@
 title: What I know so far about interpretability
 draft: false
 tags:
-  - mech_interp
+  - interpretability
 ---
 > *This was written about a month into learning about (mechanistic) interpretability.*
 ##### Interpretability is a loosely-defined term

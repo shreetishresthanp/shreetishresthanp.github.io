@@ -2,8 +2,8 @@
 title: Chain-of-thought is Not Explainability
 draft: false
 tags:
-  - "#mech_interp"
   - "#papers"
+  - mech-interp
 ---
 #### Summary
 CoT, or chain-of-thought prompting (the intermediate reasoning steps that an LLM generates when prompted to think step-by-step) has become increasingly popular as a measure to boost model performance and communicate reasoning steps to the end user. This paper challenges the widely accepted notion that CoT offers a transparent view into a model's reasoning process and can be relied on as an interpretability technique. 

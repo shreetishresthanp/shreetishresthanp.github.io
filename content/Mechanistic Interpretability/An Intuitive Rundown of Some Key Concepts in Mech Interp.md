@@ -2,7 +2,8 @@
 title: An Intuitive Rundown of Some Key Concepts in Mech Interp
 draft: false
 tags:
-  - mech_interp
+  - mech-interp
+  - interpretability
 ---
 > *I've found that mech interp as a field is not quite beginner-friendly. So my goal, at least for this post, is to make the things I discuss as conceptually simple as it can be. Hopefully, it's intuitive enough to then go and understand the technical details. Is this far-fetched? We'll see.*
 

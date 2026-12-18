@@ -2,8 +2,8 @@
 title: "Towards Monosemanticity: Decomposing Language Models with Dictionary Learning"
 draft: false
 tags:
-  - mech_interp
   - "#papers"
+  - mech-interp
 ---
 > *In this overview, I aim to do a high-level overview of the motivation and context for this paper, the method used, and key findings from the study. This is not a comprehensive summary (it does not go over the SAE setup in details nor does it explore evidence in detail for each finding). If you'd like more details, the full paper can be found [here](https://transformer-circuits.pub/2023/monosemantic-features). If you're looking to do a deep dive, their interactive interface is worth exploring*
 
